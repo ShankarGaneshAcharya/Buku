@@ -174,6 +174,7 @@ done!
 
 If you see done! and buku.exe listed, the install worked.
 
+## Step 6: Verify the Buku installation
 
 There are several ways to confirm that Buku is installed. You can use any one of them.
 
@@ -196,7 +197,7 @@ python -m pipx list
 ```
 Use this command if pipx is not recognized. The output should show the same buku entry and buku.exe.
 
->>> Note: Methods 2 and 3 confirm only that Buku is installed. To confirm that the buku command runs from the terminal, use Method 1.
+> **Note:** Methods 2 and 3 confirm only that Buku is installed. To confirm that the buku command runs from the terminal, use Method 1.
 
 **Troubleshooting**
 If Buku is not recognized
@@ -214,21 +215,36 @@ If PowerShell displays this message:
 5. Run `buku --version` again.
 6. If the problem continues, check that the pipx apps folder, usually `%USERPROFILE%\.local\bin`, is in your Windows PATH. To check, open **Environment Variables** (press **Win** + **R**, type `sysdm.cpl`, then go to **Advanced → Environment Variables**) and look for this folder under **Path** in the user variables.
 
->>> If you installed Buku with pip instead of pipx, add the Python Scripts folder shown in the installation warning to your PATH instead.
+> If you installed Buku with pip instead of pipx, add the Python Scripts folder shown in the installation warning to your PATH instead.
 
 ## Step 7: Test Buku by adding a bookmark
+
 Now that Buku is installed, let's test whether it works.
-Add your first bookmark. Execute:
+
+Add your first bookmark. 
+Execute:
+```
 buku -a https://example.com example
-Display all bookmarks. Execute:
+```
+Display all bookmarks. 
+
+Execute:
+```
 buku -p
+```
+
 This displays the bookmarks stored in your Buku database. If the example.com bookmark appears, your installation is working correctly.
-Additional useful commands:
+
+**Additional useful commands:**
 • Display Buku help: buku --help
 • Display the Buku version: buku --version
 • List bookmarks: buku -p
+
 ## Step 8: Understand where Buku stores its database
+
 Buku automatically creates its bookmark database when it is first used. On Windows, the default database is normally stored in the user's application data directory. You can use Buku's help documentation to check database-related options and configure a custom database location if required.
-Installation complete
+
+## Installation complete
 You have now successfully installed Buku on Windows 11 using pipx. You can start managing bookmarks using PowerShell.
-Important distinction: Buku and Bukuserver are separate components. Installing Buku does not automatically install or configure Bukuserver.
+
+> **Important distinction:** Buku and Bukuserver are separate components. Installing Buku does not automatically install or configure Bukuserver.
