@@ -41,7 +41,7 @@ This installs pipx for the current Windows user and Python interpreter.
 
 After installing or upgrading pipx, run the following commands.
 
-**Check 1: Verify pipx version**
+**Check 4.4.1: Verify pipx version**
 
 ```powershell
 python -m pipx --version
@@ -53,7 +53,7 @@ Expected output: A pipx version number, for example:
 1.x.x
 ```
 
-**Check 2: Check pipx package information**
+**Check 4.4.2: Check pipx package information**
 
 ```powershell
 python -m pip show pipx
@@ -71,5 +71,3 @@ Location: C:\Users\<username>\AppData\Roaming\Python\Python313\site-packages
 If both commands display the expected information, pipx is successfully installed and working.
 
 **Step 4 complete.**
-
-Continue to Step 5: Add pipx to PATH.
