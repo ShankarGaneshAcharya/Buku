@@ -182,4 +182,173 @@ If both commands display the expected information, pipx is successfully installe
 
 ## Step 5: Add pipx to PATH
 
+After installing pipx, run:
+
+```powershell
+python -m pipx ensurepath
+```
+
+**What does ensurepath do?**
+
+Pipx stores its applications and their commands in dedicated folders. The `ensurepath`
+command adds those folders to your Windows PATH, so you can run applications such as
+`buku` from any PowerShell directory.
+
+> **Important:** PATH changes apply only to new PowerShell windows.
+
+After the command finishes, close PowerShell completely and open a new window. Then
+run:
+
+```powershell
+pipx --version
+```
+If a version number appears, pipx is available.
+
+**If pipx is not recognized**
+
+Use `python -m pipx` in place of `pipx` for every pipx command in this guide. This does
+not depend on PATH. To make the `pipx` command work directly, add the Python user
+Scripts folder to your PATH, usually `%APPDATA%\Python\Python313\Scripts`, and then
+open a new PowerShell window.
+
+## Step 6: Install Buku
+
+Now Run:
+
+```powershell
+pipx install buku
+```
+
+If PowerShell says that pipx is not recognized, run:
+
+```powershell
+python -m pipx install buku
+```
+
+Both commands use pipx to install Buku. The second command does not depend on the
+pipx executable being on PATH. Wait until the installation finishes.
+
+A successful installation ends with lines like these (the wording can vary slightly between
+pipx versions):
+
+```powershell
+ installed package buku 5.x, installed using Python 3.13.x
+  These apps are now globally available
+    - buku.exe
+done!
+```
+
+If you see `done!` and `buku.exe`, the installation worked.
+
+## Step 7: Verify the Buku installation
+
+There are several ways to confirm that Buku is installed. You can use any one of them.
+
+Method 1: Check the Buku version
+
+```powershell
+buku --version
+```
+
+If a version number appears, Buku is installed and the `buku` command runs from the
+terminal.
+
+Method 2: List the pipx packages
+
+```powershell
+pipx list
+```
+
+You should see an entry for `buku` with its version number and the app `buku.exe`. This
+confirms that pipx installed Buku.
+
+Method 3: List the pipx packages using Python
+
+```powershell
+python -m pipx list
+```
+
+Use this command if `pipx` is not recognized. The output should show the same `buku`
+entry and `buku.exe`.
+
+> **Note:** Methods 2 and 3 confirm only that Buku is installed. To confirm that the `buku`
+command runs from the terminal, use Method 1.
+
+Troubleshooting
+
+**If Buku is not recognized**
+
+If PowerShell displays this message:
+
+`buku : The term 'buku' is not recognized as the name of a cmdlet, function, 
+script file, or executable program.`
+
+follow these steps:
+
+1. Run `python -m pipx list`.
+2. Check whether `buku` appears in the list of installed packages. If it does not, repeat
+Step 6.
+3. Run `python -m pipx ensurepath`.
+4. Close PowerShell completely and open a new window.
+5. Run `buku --version` again.
+6. If the problem continues, check that the pipx apps folder, usually
+`%USERPROFILE%\.local\bin`, is in your Windows PATH. To check, open **Environment
+Variables** (press **Win** + **R**, type `sysdm.cpl`, then go to **Advanced → Environment
+Variables**) and look for this folder under **Path** in the user variables.
+
+If you installed Buku with pip instead of pipx, add the Python Scripts folder shown in the
+installation warning to your PATH instead.
+
+## Step 8: Test Buku by adding a bookmark
+
+To test that Buku works, add your first bookmark:
+
+```powershell
+buku -a https://example.com example
+```
+
+Then display all bookmarks:
+
+```powershell
+buku -p
+```
+If the example.com bookmark appears, your installation is working correctly.
+
+## Step 9: Find the Buku database
+
+Buku creates its bookmark database the first time you use it. On Windows, the default
+location is:
+
+```powershell
+%APPDATA%\buku\bookmarks.db
+```
+
+Paste this path into the File Explorer address bar to open the folder. Back up this file
+occasionally, because it holds all of your bookmarks. Run `buku --help` to see the
+database-related options, including how to use a custom database location.
+
+Updating and uninstalling
+
+```powershell
+pipx upgrade buku
+pipx uninstall buku
+```
+
+Bukuserver (optional)
+
+Buku and Bukuserver are separate components. Installing Buku does not install or
+configure Bukuserver. To install Buku together with Bukuserver, run:
+
+```powershell
+pipx install "buku[server]"
+```
+
+If Buku is already installed, add `--force` to the command.
+
+Installation complete
+
+You have installed Buku on Windows 11 using pipx. You can now manage your bookmarks
+from PowerShell.
+
+
 
