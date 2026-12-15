@@ -236,9 +236,9 @@ buku -p
 This displays the bookmarks stored in your Buku database. If the example.com bookmark appears, your installation is working correctly.
 
 **Additional useful commands:**
-• Display Buku help: buku --help
-• Display the Buku version: buku --version
-• List bookmarks: buku -p
+1. Display Buku help: buku --help
+2. Display the Buku version: buku --version
+3. List bookmarks: buku -p
 
 ## Step 8: Understand where Buku stores its database
 
