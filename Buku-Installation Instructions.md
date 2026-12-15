@@ -1,33 +1,53 @@
-Installing Buku on Windows 11
+# Installing Buku on Windows 11
 Buku is a command-line bookmark manager written in Python. It allows you to store, organize, search, and manage bookmarks directly from the Windows command line.
-Step 1: Check whether Python is installed
+## Step 1: Check whether Python is installed
 1.  Press the Windows key.
 2.  Type PowerShell.
 3.  Open Windows PowerShell.
 4.  Execute the following command:
+```python
 python --version
+```
 If you see something like Python 3.13.1, Python is installed. Skip to Step 3.
+
 If you see "Python was not found" or the Microsoft Store opens, Python is not installed (or Windows is redirecting the command). Continue to Step 2.
-Step 2: Install Python
+
+## Step 2: Install Python
 You can install Python using either of the following methods.
 Option A: Download and install manually
 1.  Visit https://www.python.org/downloads/.
 2.  Download the Python 3.13 Windows installer (64-bit).
 3.  Run the downloaded installer.
-4.  On the first installation screen, tick Add python.exe to PATH.
-5.  Click Install Now.
+4.  On the first installation screen, tick **Add python.exe to PATH**.
+5.  Click **Install Now**.
 6.  Wait until the installation finishes.
-Why is Add python.exe to PATH important?
+
+**Why is Add python.exe to PATH important?**
+
 PATH is a list of folders Windows searches when you execute commands. Adding Python to PATH allows you to run Python directly from PowerShell without specifying its complete installation directory.
+
 Option B: Install using winget
-First, check which versions are available to install. Open PowerShell, run winget search Python.Python, and press Enter. When it asks the question below, type Y and press Enter.
-Do you agree to all the source agreements terms?
-[Y] Yes  [N] No:
+
+First, check which versions are available to install. 
+
+Open PowerShell, run `winget search Python.Python`, and press Enter. When it asks the question below, type `Y` and press Enter.
+
+`Do you agree to all the source agreements terms?`
+
+`[Y] Yes  [N] No:`
+
 It shows a list of Python versions.
-Which version should you choose?
-Buku requires Python 3.10 or later, and current pipx releases require Python 3.11 or later for their own runtime, so Python 3.13 is a suitable choice.
+
+**Which version should you choose?**
+
+Buku requires Python 3.10 or later, while current pipx releases require Python 3.11 or later for their own runtime. Therefore, Python 3.13 is a suitable choice. You can choose Python 3.13 or any later stable version that meets these requirements. However, avoid prerelease versions, such as alpha or beta releases, as they may not be fully stable.
+
 Now execute:
+
+```python
 winget install --id Python.Python.3.13 --exact
+```
+
 What this does:
 This command uses Windows Package Manager (winget) to download and install Python 3.13 on your Windows 11 computer.
 Important: Selecting the latest Python version may install a prerelease, depending on its release status. For a stable Buku installation, I recommend using Python 3.13 or another stable, supported version.
@@ -40,7 +60,7 @@ If the Microsoft Store opens instead
 2.  Navigate to Apps → Advanced app settings → App execution aliases.
 3.  Turn off the python.exe and python3.exe aliases if they are redirecting commands to the Microsoft Store.
 4.  Reopen PowerShell and check Python again.
-Step 3: Install pipx
+## Step 3: Install pipx
 pipx is a tool that installs and manages Python command-line applications in isolated environments.
 Open PowerShell and execute:
 python -m pip install --user pipx
@@ -55,7 +75,7 @@ Name: pipx
 Version: 1.x.x
 Summary: Install and Run Python Applications in Isolated Environments
 Location: C:\Users\<username>\AppData\Roaming\Python\Python313\site-packages
-Step 4: Configure pipx and add it to PATH
+## Step 4: Configure pipx and add it to PATH
 After installing pipx, execute:
 python -m pipx ensurepath
 What does ensurepath do?
@@ -67,13 +87,13 @@ Important: After executing the command:
 pipx --version
 If a version number appears, pipx is available.
 If pipx is not recognized: You may need to add the Python user Scripts directory to PATH or run pipx's ensurepath executable directly from that directory. Restart PowerShell after making PATH changes.
-Step 5: Install Buku
+## Step 5: Install Buku
 Now you can install Buku. Execute:
 pipx install buku
 If PowerShell says pipx is not recognized, try:
 python -m pipx install buku
 Both commands invoke pipx to install Buku. The second command avoids depending on the pipx executable being on PATH. Wait until the installation finishes successfully.
-Step 6: Verify the Buku installation
+## Step 6: Verify the Buku installation
 After installing Buku, execute:
 buku --version
 Expected result: a Buku version number appears. This confirms that the Buku command is accessible.
@@ -90,7 +110,7 @@ follow these steps:
 4.  Close PowerShell and reopen it.
 5.  Try again: buku --version.
 6.  If the problem continues, check that the pipx application directory, usually %USERPROFILE%\.local\bin, is included in your Windows PATH.
-Step 7: Test Buku by adding a bookmark
+## Step 7: Test Buku by adding a bookmark
 Now that Buku is installed, let's test whether it works.
 Add your first bookmark. Execute:
 buku -a https://example.com example
@@ -101,7 +121,7 @@ Additional useful commands:
 • Display Buku help: buku --help
 • Display the Buku version: buku --version
 • List bookmarks: buku -p
-Step 8: Understand where Buku stores its database
+## Step 8: Understand where Buku stores its database
 Buku automatically creates its bookmark database when it is first used. On Windows, the default database is normally stored in the user's application data directory. You can use Buku's help documentation to check database-related options and configure a custom database location if required.
 Installation complete
 You have now successfully installed Buku on Windows 11 using pipx. You can start managing bookmarks using PowerShell.
