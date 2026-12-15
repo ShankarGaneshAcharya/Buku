@@ -14,7 +14,8 @@ If you see "Python was not found" or the Microsoft Store opens, Python is not in
 
 ## Step 2: Install Python
 You can install Python using either of the following methods.
-Option A: Download and install manually
+
+### Option A: Download and install manually
 1.  Visit https://www.python.org/downloads/.
 2.  Download the Python 3.13 Windows installer (64-bit).
 3.  Run the downloaded installer.
@@ -26,7 +27,7 @@ Option A: Download and install manually
 
 PATH is a list of folders Windows searches when you execute commands. Adding Python to PATH allows you to run Python directly from PowerShell without specifying its complete installation directory.
 
-Option B: Install using winget
+### Option B: Install using winget
 
 First, check which versions are available to install. 
 
@@ -48,18 +49,29 @@ Now execute:
 winget install --id Python.Python.3.13 --exact
 ```
 
-What this does:
+**What this does:**
+
 This command uses Windows Package Manager (winget) to download and install Python 3.13 on your Windows 11 computer.
-Important: Selecting the latest Python version may install a prerelease, depending on its release status. For a stable Buku installation, I recommend using Python 3.13 or another stable, supported version.
-Tip: Package IDs use only major.minor (like 3.13), not a patch number. To see available versions, run winget search Python.Python.
+
+**Important:** Selecting the latest Python version may install a prerelease, depending on its release status. For a stable Buku installation, I recommend using Python 3.13 or another stable, supported version.
+
+**Tip:** Package IDs use only major.minor (like 3.13), not a patch number. To see available versions, run winget search Python.Python.
+
 Afterwards: Close and reopen PowerShell, because an open window doesn't see PATH changes. Then confirm:
+
+```python
 python --version
+```
+
 If it shows a Python version, Python is installed successfully.
-If the Microsoft Store opens instead
+
+**If the Microsoft Store opens instead**
+
 1.  Open Windows Settings.
 2.  Navigate to Apps → Advanced app settings → App execution aliases.
 3.  Turn off the python.exe and python3.exe aliases if they are redirecting commands to the Microsoft Store.
 4.  Reopen PowerShell and check Python again.
+
 ## Step 3: Install pipx
 pipx is a tool that installs and manages Python command-line applications in isolated environments.
 Open PowerShell and execute:
