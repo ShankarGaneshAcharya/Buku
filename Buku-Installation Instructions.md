@@ -29,46 +29,62 @@ PATH is a list of folders Windows searches when you execute commands. Adding Pyt
 
 ### Option B: Install using winget
 
-First, check which versions are available to install. 
+#### Step 1: Open PowerShell
 
-Open PowerShell, run `winget search Python.Python`, and press Enter. When it asks the question below, type `Y` and press Enter.
+Click Start, type PowerShell, and open Windows PowerShell or Terminal.
 
-`Do you agree to all the source agreements terms?`
-
-`[Y] Yes  [N] No:`
-
-It shows a list of Python versions.
-
-**Which version should you choose?**
-
-Buku requires Python 3.10 or later, while current pipx releases require Python 3.11 or later for their own runtime. Therefore, Python 3.13 is a suitable choice. You can choose Python 3.13 or any later stable version that meets these requirements. However, avoid prerelease versions, such as alpha or beta releases, as they may not be fully stable.
-
-Now execute:
+#### Step 2: List the available Python versions
+Now Run:
 
 ```python
-winget install --id Python.Python.3.13 --exact
+winget search Python.Python
 ```
 
-**What this does:**
+The first time you run any winget command, it may ask:
 
-This command uses Windows Package Manager (winget) to download and install Python 3.13 on your Windows 11 computer.
+```
+Do you agree to all the source agreements terms?
+[Y] Yes  [N] No:
+```
 
-**Important:** Selecting the latest Python version may install a prerelease, depending on its release status. For a stable Buku installation, I recommend using Python 3.13 or another stable, supported version.
+Type `Y` and press Enter. This prompt appears only once per computer.
 
-**Tip:** Package IDs use only major.minor (like 3.13), not a patch number. To see available versions, run winget search Python.Python.
+The command then shows a list of Python versions.
 
-Afterwards: Close and reopen PowerShell, because an open window doesn't see PATH changes. Then confirm:
+#### Step 3: Choose a version
+
+Buku requires Python 3.10 or later. The current pipx releases need Python 3.11 or later. Python 3.13 meets both requirements and is a stable choice. You can also choose a later stable release.
+
+Avoid alpha, beta, or release-candidate versions, because they may not be stable.
+
+#### Step 4: Install Python
+powershell
+winget install --id Python.Python.3.13 --exact
+
+This downloads and installs Python 3.13 using the Windows Package Manager. If you skipped Step 2, the source-agreement prompt from that step appears here instead. Answer Y in the same way.
+
+Tip: to answer the source agreement automatically, add --accept-source-agreements to the command.
+
+#### Step 5: Restart the terminal
+
+Close PowerShell completely and open a new window. The old window does not know about the updated PATH.
+
+#### Step 6: Verify the installation
+Now Run:
 
 ```python
 python --version
 ```
+Example:
+
+`Python 3.15.x`
 
 If it shows a Python version, Python is installed successfully.
 
 **If the Microsoft Store opens instead**
 
 1.  Open Windows Settings.
-2.  Navigate to Apps → Advanced app settings → App execution aliases.
+2.  Navigate to **Apps → Advanced app settings → App execution aliases**.
 3.  Turn off the python.exe and python3.exe aliases if they are redirecting commands to the Microsoft Store.
 4.  Reopen PowerShell and check Python again.
 
