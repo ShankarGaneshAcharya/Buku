@@ -21,7 +21,7 @@ Buku is a command-line bookmark manager written in Python. It lets you store, or
    ```
    * **If the version is 3.11 or later:** Skip to **Step 4**.
    * **If the version is older than 3.11:** Install a newer version in **Step 2**.
-   * **If you see `Python was not found`** or the **Microsoft Store opens:** Continue to **Step 2**. *(Note: If you already use the Python install manager, you can also check `python --version`.)*
+   * **If you see `Python was not found`** or the **Microsoft Store opens:** Continue to **Step 2**. *(Note: If you already use the Python install manager, you can also check `py --version`.)*
 
 ---
 
@@ -29,8 +29,8 @@ Buku is a command-line bookmark manager written in Python. It lets you store, or
 Choose one of these options.
 
 ### Option A: Download and install manually
-1. Go to [python.org/downloads](https://www.python.org/downloads/).
-2. Under 2.	Download the Python 3.13 Windows installer (64-bit), or a later stable release.
+1. Go to [python.org/downloads](https://python.org).
+2. Scroll down to **Looking for a specific release?**, find the latest **Python 3.13** release (such as **Python 3.13.18**), and click **Download** to get the Windows installer (64-bit).
 3. Run the downloaded installer.
 4. On the first screen, check **Add python.exe to PATH**.
 5. Click **Install Now**.
@@ -155,15 +155,15 @@ If a version number appears, Buku is ready. You can also run `pipx list` to conf
 ---
 
 ## Step 8: Add a test bookmark
-Run these two commands to test adding and viewing bookmarks:
-
-```powershell
-buku -a https://example.com example
-buku -p
-```
-
-* The first command adds `https://example.com` with the tag `example`.
-* The second lists all saved bookmarks. If your test entry appears (showing its index number, title, URL, and `# example` tag), Buku is working properly.
+1. Add a test bookmark (`https://example.com`) with the tag `example`:
+   ```powershell
+   buku -a https://example.com example
+   ```
+2. List all saved bookmarks to confirm it was added:
+   ```powershell
+   buku -p
+   ```
+   If your test entry appears (showing its index number, title, URL, and `# example` tag), Buku is working properly.
 
 ---
 
