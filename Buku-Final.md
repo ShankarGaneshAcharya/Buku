@@ -96,9 +96,15 @@ If a version number appears, Python is ready.
    > ```
 
 3. Verify the installation:
+
+   Check the installed pipx version to confirm it runs properly:
    ```powershell
    python -m pipx --version
-   python -m pip show pipx
+   ```
+
+   View package details, such as the installation path and dependencies:
+   ```powershell
+      python -m pip show pipx
    ```
    *(If you have multiple Python versions installed, use the same Python command throughout this guide.)*
 
