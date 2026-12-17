@@ -104,7 +104,7 @@ If a version number appears, Python is ready.
 
    View package details, such as the installation path and dependencies:
    ```powershell
-      python -m pip show pipx
+   python -m pip show pipx
    ```
    *(If you have multiple Python versions installed, use the same Python command throughout this guide.)*
 
